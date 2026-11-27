@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Seoul Sip — Coffee • Crafted Drinks</title>
+  <meta name="description" content="Seoul Sip — Specialty Coffee, Ceremonial Matcha, Botanical Mocktails & Artisanal Desserts. Drinks Made With Love." />
+  <link rel="preconnect" href="https://images.higgs.ai" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       FIXED HEADER / NAVIGATION (Authentic Seoul Sip Cup Emblem)
+       ====================================================================== -->
+  <header id="siteNav" class="is-hidden-load">
+    <a href="#top" class="nav-brand" aria-label="Seoul Sip Home">
+      <svg class="nav-brand-icon" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M25.5 11.5L28 4.5L32.5 2.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7.5 12H32.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M9.5 12L12.6 37.5C12.9 39.8 14.8 41.5 17.1 41.5H22.9C25.2 41.5 27.1 39.8 27.4 37.5L30.5 12" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+        <path d="M11.1 22.5H28.9L27.1 36.8C26.9 38.5 25.5 39.8 23.8 39.8H16.2C14.5 39.8 13.1 38.5 12.9 36.8L11.1 22.5Z" fill="currentColor"/>
+      </svg>
+      <span>SEOUL SIP</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#top">Story</a></li>
+      <li><a href="#studio">3D Craft</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#cafe">The Café</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="openTrayBtn" class="nav-tray-btn" type="button">
+        <span class="nav-tray-label">My Tray</span>
+        <span id="trayCount" class="tray-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       PART 1: 8-STATE SCROLL-DRIVEN EDITORIAL CUT-OUT STORY (Emberleaf Engine)
+       ====================================================================== -->
+  <section id="storySection" aria-label="Seoul Sip Crafted Story">
+    <div id="track"></div>
+
+    <div id="stage">
+      <!-- Flat Warm Colour Fields -->
+      <div id="bgSky" class="bg-layer"></div>
+      <div id="bgField" class="bg-layer"></div>
+      <div id="bgProd" class="bg-layer"></div>
+
+      <!-- Three.js Atmospheric Aroma / Fizz WebGL Canvas -->
+      <canvas id="threeStage" aria-hidden="true"></canvas>
+
+      <!-- Typography Layers (z: 3) -->
+      <h1 id="headline" class="stage-layer is-hidden-load">
+        <span class="hl-inner"><span>CRAFTED</span><span>DAILY</span></span>
+      </h1>
+      <div id="blends" class="stage-layer">CRAFTED</div>
+      <div id="mark" class="stage-layer">
+        SEOUL SIP
+        <span id="markSub">COFFEE • CRAFTED DRINKS</span>
+      </div>
+
+      <!-- Rolling Coffee Estate Hills Canvas (z: 4) -->
+      <canvas id="dunes" class="stage-layer"></canvas>
+
+      <!-- 6 Named Ingredients & Editorial Labels (z: 5) -->
+      <div id="i_rose" class="stage-layer ing-sprite"></div>
+      <canvas id="i_tea" class="stage-layer ing-canvas"></canvas>
+      <div id="i_peel" class="stage-layer ing-sprite"></div>
+      <div id="i_cassia" class="stage-layer ing-sprite"></div>
+      <div id="i_amber" class="stage-layer ing-sprite"></div>
+      <canvas id="i_card" class="stage-layer ing-canvas"></canvas>
+
+      <div id="t_rose" class="stage-layer ing-label">GULABO ROSE</div>
+      <div id="t_tea" class="stage-layer ing-label">ARABICA</div>
+      <div id="t_peel" class="stage-layer ing-label">CITRUS PEEL</div>
+      <div id="t_cassia" class="stage-layer ing-label">CASSIA</div>
+      <div id="t_amber" class="stage-layer ing-label">CARAMEL</div>
+      <div id="t_card" class="stage-layer ing-label">COCONUT</div>
+
+      <!-- Falling Espresso-Amber Drop (z: 6) -->
+      <div id="drop" class="stage-layer"></div>
+
+      <!-- Transparent Borosilicate Glass Funnel (z: 7) -->
+      <div id="funnel" class="stage-layer">
+        <canvas id="funnelCanvas"></canvas>
+      </div>
+
+      <!-- Travertine Plinths & 3 Signature Seoul Sip Cups (z: 8..11) -->
+      <div id="p_l" class="stage-layer"></div>
+      <div id="p_r" class="stage-layer"></div>
+      <canvas id="tin_l" class="stage-layer"></canvas>
+      <canvas id="tin_r" class="stage-layer"></canvas>
+      <div id="p_m" class="stage-layer"></div>
+      <canvas id="tin_m" class="stage-layer"></canvas>
+      <canvas id="lid_m" class="stage-layer"></canvas>
+
+      <!-- Corner Botanical Canvases (z: 12) -->
+      <canvas id="fl_l" class="stage-layer"></canvas>
+      <canvas id="fl_r" class="stage-layer"></canvas>
+    </div>
+
+    <!-- Subtle Right-Side 8-State Progress Dots -->
+    <nav id="storyHud" aria-label="Story states">
+      <button class="hud-dot active" type="button" title="1. Harvest Hills" aria-label="State 1"></button>
+      <button class="hud-dot" type="button" title="2. Six Ingredients" aria-label="State 2"></button>
+      <button class="hud-dot" type="button" title="3. Gather" aria-label="State 3"></button>
+      <button class="hud-dot" type="button" title="4. Glass Infusion" aria-label="State 4"></button>
+      <button class="hud-dot" type="button" title="5. The Drip" aria-label="State 5"></button>
+      <button class="hud-dot" type="button" title="6. Signature Pour" aria-label="State 6"></button>
+      <button class="hud-dot" type="button" title="7. Sealed Fresh" aria-label="State 7"></button>
+      <button class="hud-dot" type="button" title="8. Seoul Sip Lineup" aria-label="State 8"></button>
+    </nav>
+
+    <!-- Floating Bottom Scroll Cue -->
+    <button id="scrollCue" type="button" data-action="next">
+      <span class="cue-text">Scroll to brew the story</span>
+      <span class="cue-arrow">↓</span>
+    </button>
+  </section>
+
+  <!-- ======================================================================
+       PART 2: COMPLETE SEOUL SIP STARTUP WEBSITE
+       ====================================================================== -->
+  <main id="siteContent">
+
+    <!-- Editorial Marquee Ribbon -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">SEOUL SIP <span class="marquee-dot"></span></span>
+        <span class="marquee-item">DRINKS MADE WITH LOVE <span class="marquee-dot"></span></span>
+        <span class="marquee-item">ITALIAN ELEKTRA ESPRESSO <span class="marquee-dot"></span></span>
+        <span class="marquee-item">CEREMONIAL MATCHA CLOUD <span class="marquee-dot"></span></span>
+        <span class="marquee-item">MONIN BOTANICAL MOCKTAILS <span class="marquee-dot"></span></span>
+        <span class="marquee-item">YOUR LITTLE ESCAPE EVERY DAY <span class="marquee-dot"></span></span>
+        <span class="marquee-item">SEOUL SIP <span class="marquee-dot"></span></span>
+        <span class="marquee-item">DRINKS MADE WITH LOVE <span class="marquee-dot"></span></span>
+        <span class="marquee-item">ITALIAN ELEKTRA ESPRESSO <span class="marquee-dot"></span></span>
+        <span class="marquee-item">CEREMONIAL MATCHA CLOUD <span class="marquee-dot"></span></span>
+        <span class="marquee-item">MONIN BOTANICAL MOCKTAILS <span class="marquee-dot"></span></span>
+        <span class="marquee-item">YOUR LITTLE ESCAPE EVERY DAY <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- THREE.JS 3D INTERACTIVE CUP STUDIO -->
+    <section id="studio" class="studio-section section-pad">
+      <div class="container studio-grid">
+        <div class="studio-canvas-card reveal">
+          <canvas id="threeShowcase" aria-label="Interactive 3D Seoul Sip Cup"></canvas>
+          <span class="studio-badge">Interactive 3D • Three.js</span>
+          <span class="studio-drag-hint">Drag 360° to inspect</span>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">Signature Craft Lab</span>
+          <h2 class="section-title">Layered to perfection, served ice-cold.</h2>
+          <p class="section-lead">
+            Every Seoul Sip cup balances freshly pulled Elektra espresso, hand-whisked ceremonial matcha,
+            and vibrant Monin fruit botanicals. Switch blends below and spin our 3D cup to inspect the layers.
+          </p>
+
+          <div class="flavor-switcher" role="tablist" aria-label="Choose signature drink">
+            <button class="flavor-btn active" type="button" data-flavor="latte">
+              <span class="swatch" style="background:#5c3018;"></span>
+              Tiramisu Latte
+            </button>
+            <button class="flavor-btn" type="button" data-flavor="matcha">
+              <span class="swatch" style="background:#5e7d43;"></span>
+              Coconut Matcha Cloud
+            </button>
+            <button class="flavor-btn" type="button" data-flavor="gulabo">
+              <span class="swatch" style="background:#a83244;"></span>
+              Gulabo Cooler
+            </button>
+          </div>
+
+          <div class="studio-notes">
+            <h3>
+              <span id="studioFlavorName">Iced Tiramisu Latte</span>
+              <span id="studioFlavorPrice" class="price-pill">₹159</span>
+            </h3>
+            <p id="studioFlavorDesc">
+              Double Italian Elektra espresso poured over chilled milk, swirled with dark cocoa crema and crowned with velvety mascarpone cold foam.
+            </p>
+          </div>
+
+          <div class="studio-pillars">
+            <div class="pillar-card">
+              <strong>56+</strong>
+              <span>Crafted drinks & fresh bakes</span>
+            </div>
+            <div class="pillar-card">
+              <strong>₹89</strong>
+              <span>Espresso & iced teas starting</span>
+            </div>
+            <div class="pillar-card">
+              <strong>100%</strong>
+              <span>Freshly ground Arabica beans</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE OFFICIAL MENU SECTION (Emberleaf Editorial Cut-Out Chapters) -->
+    <section id="menu" class="menu-section section-pad">
+      <div class="container">
+        <div class="menu-header reveal">
+          <div>
+            <span class="eyebrow">Official Café Menu</span>
+            <h2 class="section-title">From bold espresso to sparkling fizz.</h2>
+            <p class="section-lead">
+              Scroll through our handcrafted chapters. Hover or tap any drink to inspect its notes and add to your tray.
+            </p>
+          </div>
+
+          <div class="menu-search-wrap">
+            <svg class="menu-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+            </svg>
+            <input id="menuSearch" class="menu-search" type="search" placeholder="Search Matcha, Biscoff, Mojito..." aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <div id="menuTabs" class="menu-tabs reveal" role="tablist"></div>
+      </div>
+
+      <!-- Full-bleed Flat Colour-Field Chapters with Floating Cut-Outs -->
+      <div id="menuContainer"></div>
+    </section>
+
+    <!-- REAL CAFÉ GALLERY & SPACE -->
+    <section id="cafe" class="cafe-section section-pad">
+      <img class="section-floater cafe-floater-r" data-cutout="cornerR" data-scroll-y="-55" data-scroll-rot="-10" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Inside Seoul Sip</span>
+          <h2 class="section-title">Your little escape, every day.</h2>
+          <p class="section-lead">
+            Warm fluted alabaster counters, sunlit natural oak stools, an Italian Elektra espresso bar,
+            and glowing signage welcoming you in for your daily ritual.
+          </p>
+        </div>
+
+        <div class="cafe-grid reveal">
+          <figure class="cafe-photo-card span-7">
+            <span class="photo-index">01 / FLAGSHIP</span>
+            <img src="./assets/cafe/storefront.jpg" alt="Seoul Sip café storefront with fluted cream counter and warm seating" loading="lazy" />
+            <figcaption class="cafe-photo-cap">
+              <strong>The Seoul Sip Bar</strong>
+              <span>Warm alabaster minimalism meets handcrafted coffee culture</span>
+            </figcaption>
+          </figure>
+
+          <figure class="cafe-photo-card span-5">
+            <span class="photo-index">02 / SIGNAGE</span>
+            <img src="./assets/cafe/signage.jpg" alt="Glowing round Seoul Sip Coffee Crafted Drinks exterior signage" loading="lazy" />
+            <figcaption class="cafe-photo-cap">
+              <strong>Follow The Glow</strong>
+              <span>SEOUL SIP — Coffee • Crafted Drinks</span>
+            </figcaption>
+          </figure>
+
+          <figure class="cafe-photo-card span-4">
+            <span class="photo-index">03 / CRAFT</span>
+            <img src="./assets/cafe/espresso-bar.jpg" alt="White Italian Elektra espresso machine, Butler grinder and Monin syrup bar" loading="lazy" />
+            <figcaption class="cafe-photo-cap">
+              <strong>Elektra &amp; Monin Bar</strong>
+              <span>Italian precision extraction &amp; French botanicals</span>
+            </figcaption>
+          </figure>
+
+          <figure class="cafe-photo-card span-4">
+            <span class="photo-index">04 / PHILOSOPHY</span>
+            <img src="./assets/cafe/love-sign.jpg" alt="Drinks Made With Love glowing wall lightbox at Seoul Sip" loading="lazy" style="object-position: center 22%;" />
+            <figcaption class="cafe-photo-cap">
+              <strong>Our Signature Promise</strong>
+              <span>Backlit craft philosophy behind every cup</span>
+            </figcaption>
+          </figure>
+
+          <figure class="cafe-photo-card span-4">
+            <span class="photo-index">05 / LOUNGE</span>
+            <img src="./assets/cafe/seating.jpg" alt="Cozy oak bar stools and framed coffee art posters inside Seoul Sip" loading="lazy" />
+            <figcaption class="cafe-photo-cap">
+              <strong>The Coffee Nook</strong>
+              <span>Slow mornings, catch-ups &amp; creative sessions</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- PRO MAX EDITORIAL POP-UP & CATERING SHOWCASE STAGE -->
+        <div class="popup-stage reveal">
+          <div class="popup-grain" aria-hidden="true"></div>
+          <div class="popup-glow" aria-hidden="true"></div>
+
+          <div class="popup-copy">
+            <div class="popup-kicker">
+              <span class="live-dot"></span>
+              <span>SEOUL SIP ON WHEELS &nbsp;•&nbsp; EVENTS &amp; POP-UPS</span>
+            </div>
+
+            <h3 class="popup-headline">
+              <span>Drinks Made</span>
+              <span class="popup-hl-accent">
+                With L<svg class="popup-heart-svg" viewBox="0 0 36 32" fill="none" aria-hidden="true"><path d="M18 29.5C18 29.5 3.5 20.6 3.5 10.6C3.5 5.9 7.2 2.5 11.6 2.5C14.5 2.5 16.9 4.1 18 6.3C19.1 4.1 21.5 2.5 24.4 2.5C28.8 2.5 32.5 5.9 32.5 10.6C32.5 20.6 18 29.5 18 29.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>ve.
+              </span>
+            </h3>
+
+            <p class="popup-desc">
+              Hosting a brand launch, college fest, wedding sundowner, or office coffee morning?
+              We bring our live espresso bar, ceremonial matcha whisking, and Monin craft mocktails directly to your venue.
+            </p>
+
+            <div class="popup-specs">
+              <div class="popup-spec">
+                <strong>50 – 500+</strong>
+                <span>Cups poured live</span>
+              </div>
+              <div class="popup-spec">
+                <strong>Custom</strong>
+                <span>Branded cup sleeves</span>
+              </div>
+              <div class="popup-spec">
+                <strong>Full Bar</strong>
+                <span>Coffee, Matcha &amp; Fizz</span>
+              </div>
+            </div>
+
+            <div class="popup-actions">
+              <a href="#contact" class="btn-gold-foil" data-select-topic="Event / Pop-Up Coffee Bar">
+                <span>Book The Pop-Up Bar</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a href="#menu" class="btn-ghost-cream">Explore Drink List</a>
+            </div>
+          </div>
+
+          <div class="popup-visual" aria-hidden="true">
+            <!-- Rotating Circular Typography Seal -->
+            <svg class="popup-seal" viewBox="0 0 180 180">
+              <defs>
+                <path id="sealCircle" d="M 90, 90 m -68, 0 a 68,68 0 1,1 136,0 a 68,68 0 1,1 -136,0" />
+              </defs>
+              <text fill="rgba(223, 165, 96, 0.72)" font-size="11.5" letter-spacing="4.2" font-family="Marcellus, Georgia, serif">
+                <textPath href="#sealCircle">SEOUL SIP • CRAFTED DAILY • DRINKS MADE WITH LOVE • </textPath>
+              </text>
+            </svg>
+
+            <!-- Framed Real Café Lightbox Print -->
+            <div class="popup-frame" data-scroll-y="-22" data-scroll-rot="-3">
+              <img src="./assets/cafe/love-sign.jpg" alt="" />
+            </div>
+
+            <!-- Floating Cut-Out Signature Cups Breaking Out of the Frame -->
+            <img class="popup-cutout-main" data-cutout="matcha" data-scroll-y="32" data-scroll-rot="6" alt="" />
+            <img class="popup-cutout-sec" data-cutout="gulabo" data-scroll-y="-36" data-scroll-rot="-8" alt="" />
+            <img class="popup-cutout-beans" data-cutout="arabica" data-scroll-y="22" data-scroll-rot="18" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US & VISIT SECTION — ARCHITECTURAL HOSPITALITY CONCIERGE -->
+    <section id="contact" class="contact-section section-pad">
+      <div class="contact-watermark" data-scroll-x="-75" aria-hidden="true">VISIT US</div>
+      <img class="section-floater contact-floater-l" data-cutout="cornerL" data-scroll-y="-60" data-scroll-rot="8" alt="" aria-hidden="true" />
+      <img class="section-floater contact-floater-r" data-cutout="arabica" data-scroll-y="48" data-scroll-rot="18" alt="" aria-hidden="true" />
+
+      <div class="container">
+        <div class="contact-top-head reveal">
+          <div>
+            <span class="eyebrow">Concierge &amp; Café Bar</span>
+            <h2 class="section-title">Drop by for a sip,<br/>or craft an event with us.</h2>
+          </div>
+          <p class="section-lead">
+            Walk in for freshly ground Elektra espresso, reserve bulk office trays, or partner with the Seoul Sip founders directly.
+          </p>
+        </div>
+
+        <div class="concierge-grid">
+          <!-- LEFT: Editorial Café Postcard + Numbered Hairline Directory (Zero SaaS Icon Boxes) -->
+          <div class="concierge-left reveal">
+            <div class="postcard-stage">
+              <div class="postcard-media">
+                <img src="./assets/cafe/signage.jpg" alt="Seoul Sip glowing round signage" loading="lazy" />
+                <div class="postcard-overlay">
+                  <span class="status-pill"><span class="live-dot"></span>Brewing Today · 10 AM – 11 PM</span>
+                </div>
+              </div>
+              <img class="postcard-cup" data-cutout="latte" data-scroll-y="-26" data-scroll-rot="-6" alt="" aria-hidden="true" />
+            </div>
+
+            <div class="ledger-list">
+              <div class="ledger-row">
+                <span class="ledger-num">01</span>
+                <div class="ledger-body">
+                  <span class="ledger-label">Visit The Flagship Bar</span>
+                  <strong class="ledger-val">Seoul Sip — Coffee &amp; Crafted Drinks</strong>
+                  <span class="ledger-sub">Dine-in · Takeaway · Fresh Morning Bakes</span>
+                </div>
+                <a href="#cafe" class="ledger-action">View Space ↗</a>
+              </div>
+
+              <div class="ledger-row">
+                <span class="ledger-num">02</span>
+                <div class="ledger-body">
+                  <span class="ledger-label">Daily Hours</span>
+                  <strong class="ledger-val">10:00 AM — 11:00 PM</strong>
+                  <span class="ledger-sub">Open Monday through Sunday</span>
+                </div>
+                <span class="ledger-pill">Every Day</span>
+              </div>
+
+              <div class="ledger-row">
+                <span class="ledger-num">03</span>
+                <div class="ledger-body">
+                  <span class="ledger-label">Instagram &amp; Daily Pours</span>
+                  <strong class="ledger-val">@seoul__sip</strong>
+                  <span class="ledger-sub">Secret menu drops, reels &amp; café stories</span>
+                </div>
+                <button type="button" class="ledger-action" data-copy="@seoul__sip">Copy Handle</button>
+              </div>
+
+              <div class="ledger-row">
+                <span class="ledger-num">04</span>
+                <div class="ledger-body">
+                  <span class="ledger-label">Direct Desk &amp; Catering</span>
+                  <strong class="ledger-val">hello@seoulsip.in</strong>
+                  <span class="ledger-sub">+91 98765 43210 · WhatsApp &amp; Calls</span>
+                </div>
+                <button type="button" class="ledger-action" data-copy="+91 98765 43210">Copy Number</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Dark Roasted Walnut Architectural Stationery Concierge Form -->
+          <form id="contactForm" class="concierge-form reveal">
+            <div class="concierge-form-head">
+              <span class="cf-eyebrow">Direct To Founders</span>
+              <h3>Start a conversation</h3>
+              <p>Choose what you're reaching out for — we respond within a few hours.</p>
+            </div>
+
+            <!-- Interactive Topic Chips (replaces generic select dropdown) -->
+            <div class="topic-picker" role="radiogroup" aria-label="Inquiry Topic">
+              <input type="hidden" id="cTopic" name="topic" value="General Visit / Feedback" />
+              <button type="button" class="topic-chip active" data-topic="General Visit / Feedback">Café Visit</button>
+              <button type="button" class="topic-chip" data-topic="Bulk Coffee & Dessert Order">Bulk Tray Order</button>
+              <button type="button" class="topic-chip" data-topic="Event / Pop-Up Coffee Bar">Pop-Up Bar</button>
+              <button type="button" class="topic-chip" data-topic="Collaboration / Franchise">Franchise / Collab</button>
+            </div>
+
+            <!-- Conditional Event Guest Count Slider (slides open smoothly for Bulk / Pop-Up) -->
+            <div id="guestRangeWrap" class="guest-range-wrap" aria-hidden="true">
+              <div class="guest-range-head">
+                <label for="cGuests">Estimated Cups / Guests</label>
+                <strong id="guestCountVal">80 Cups</strong>
+              </div>
+              <input id="cGuests" name="guests" type="range" min="20" max="500" step="10" value="80" />
+            </div>
+
+            <div class="line-grid">
+              <div class="line-field">
+                <label for="cName">Your Name</label>
+                <input id="cName" name="name" type="text" placeholder="Aarav Sharma" required />
+              </div>
+              <div class="line-field">
+                <label for="cPhone">WhatsApp / Phone</label>
+                <input id="cPhone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+              </div>
+            </div>
+
+            <div class="line-field">
+              <label for="cEmail">Email Address</label>
+              <input id="cEmail" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="line-field">
+              <label for="cMsg">Your Note</label>
+              <textarea id="cMsg" name="message" rows="3" placeholder="Tell us your favorite drink, event date, or idea..." required></textarea>
+            </div>
+
+            <button class="btn-gold-foil btn-gold-full" type="submit">
+              <span>Send Note to Seoul Sip</span>
+              <span class="btn-arrow">→</span>
+            </button>
+
+            <div id="formStatus" class="concierge-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE EDITORIAL FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#top" class="footer-brand">
+              <svg width="26" height="30" viewBox="0 0 40 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M25.5 11.5L28 4.5L32.5 2.5" stroke="#c99252" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.5 12H32.5" stroke="#fffaf4" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M9.5 12L12.6 37.5C12.9 39.8 14.8 41.5 17.1 41.5H22.9C25.2 41.5 27.1 39.8 27.4 37.5L30.5 12" stroke="#fffaf4" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M11.1 22.5H28.9L27.1 36.8C26.9 38.5 25.5 39.8 23.8 39.8H16.2C14.5 39.8 13.1 38.5 12.9 36.8L11.1 22.5Z" fill="#c99252"/>
+              </svg>
+              SEOUL SIP
+            </a>
+            <p class="footer-tagline">
+              Coffee • Crafted Drinks. Your little escape every day — specialty espresso, ceremonial matcha,
+              vibrant botanical mocktails, and fresh bakery treats made with love.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#top">Interactive Story</a></li>
+              <li><a href="#studio">3D Craft Studio</a></li>
+              <li><a href="#menu">Complete Menu</a></li>
+              <li><a href="#cafe">Inside The Café</a></li>
+              <li><a href="#contact">Contact & Events</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Menu Highlights</h4>
+            <ul>
+              <li><a href="#menu">Espresso Corner</a></li>
+              <li><a href="#menu">Ceremonial Matcha</a></li>
+              <li><a href="#menu">Iced Lattes & Jaago</a></li>
+              <li><a href="#menu">Mocktails & Gulabo</a></li>
+              <li><a href="#menu">Croissants & Biscoff</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Craft Club</h4>
+            <p style="font-size:13px;line-height:1.6;color:rgba(255,250,244,0.68);">
+              Get first taste of seasonal drops, matcha clouds, and member-only café perks.
+            </p>
+            <form id="newsletterForm" class="newsletter-form">
+              <input type="email" placeholder="Your email" aria-label="Email for newsletter" required />
+              <button type="submit">Join</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Seoul Sip — Coffee • Crafted Drinks. All rights reserved.</span>
+          <a href="#top" class="back-to-top">Back to Story ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ORDER TRAY DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="trayDrawer" class="tray-drawer" aria-label="Your Order Tray">
+    <div class="tray-head">
+      <h3>Your Sip Tray</h3>
+      <button id="closeTrayBtn" type="button" aria-label="Close tray" style="font-size:24px;padding:4px 8px;">×</button>
+    </div>
+    <div id="trayItems" class="tray-items"></div>
+    <div class="tray-foot">
+      <div class="tray-total">
+        <span>Total</span>
+        <span id="trayTotal">₹0</span>
+      </div>
+      <button id="placeOrderBtn" class="btn-primary-full" type="button">Copy Pickup / WhatsApp Order</button>
+    </div>
+  </aside>
+
+  <!-- GALLERY LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Café photo preview">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">×</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- LIBRARIES (Lenis 1.1.13 + Three.js r160) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <!-- SEOUL SIP SCRIPTS -->
+  <script src="./menu-data.js"></script>
+  <script src="./three-effects.js"></script>
+  <script src="./story-engine.js"></script>
+  <script src="./site.js"></script>
+</body>
+</html>
+
